@@ -57,7 +57,7 @@ Windows PowerShell:
 .\install.ps1 bootstrap C:\path\to\repo
 ```
 
-Install is idempotent. If a destination already exists and is not already this setup, the installer copies it to `~/.claude/backups/universalclaude-<timestamp>/` and then symlinks or copies the new file. A second run leaves an unchanged install alone.
+Install is idempotent. If a destination already exists and is not already this setup, the installer copies it to a new directory under `~/.claude/backups/` and then symlinks or copies the new file. A second run leaves an unchanged install alone, including a copy that was used because a symlink could not be created.
 
 Bootstrap copies `templates/repo` into the target repo and skips any file that already exists.
 
@@ -70,14 +70,14 @@ Set `CLAUDE_CONFIG_DIR` or pass `--config-dir` / `-ConfigDir` if Claude Code sho
 3. If auto mode blocks a command you would have allowed, run `/permissions` and allow it once or always.
 4. Add the MCP servers from `mcp/README.md`. Export any placeholder variables those servers need. Do not commit tokens. Claude login itself does not use an API key.
 5. Bootstrap each repo, then fill in the template commands and the product, design, and security docs.
-6. For CI, generate a subscription token locally and save it as a repository secret:
+6. For CI, install the [Claude GitHub App](https://github.com/apps/claude) on the repository, then generate a subscription token locally and save it as a repository secret:
 
 ```bash
 claude setup-token
 gh secret set CLAUDE_CODE_OAUTH_TOKEN -R HarleyCoops/universalclaude
 ```
 
-`claude setup-token` prints a long-lived token for the signed-in subscription. Paste that token when `gh secret set` asks for it. Do not commit it.
+The review workflow does not pass `github_token`, so the action uses the Claude GitHub App. The app install is required in addition to the OAuth token. `claude setup-token` prints a long-lived token for the signed-in subscription. Paste that token when `gh secret set` asks for it. Do not commit it.
 
 7. Create weekly scheduled tasks from the prompts in `routines/`.
 
@@ -91,7 +91,7 @@ The file sets auto mode, denies reads of common secret files, and asks before a 
 
 `.github/workflows/claude-review.yml` uses `anthropics/claude-code-action@v1`. It authenticates with `secrets.CLAUDE_CODE_OAUTH_TOKEN` through the action's `claude_code_oauth_token` input. If that secret is absent, it falls back to `secrets.ANTHROPIC_API_KEY` through `anthropic_api_key`. The workflow never passes both credentials to the action. If neither secret is set, the review steps are skipped. The review runs at medium effort and posts comments on the pull request.
 
-Fork pull requests are skipped by the action unless you explicitly allow them.
+Fork pull requests are skipped by the action unless you explicitly allow them. Install the Claude GitHub App on each repository that should run this workflow.
 
 ## Use
 

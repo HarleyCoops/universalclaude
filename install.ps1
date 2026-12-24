@@ -41,8 +41,14 @@ if ($Command -eq "-h" -or $Command -eq "--help" -or $Command -eq "help") {
 }
 
 function Get-BackupRoot {
-    $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
-    return (Join-Path $ConfigDir "backups\universalclaude-$stamp")
+    $backups = Join-Path $ConfigDir "backups"
+    New-Item -ItemType Directory -Force -Path $backups | Out-Null
+    do {
+        $name = "universalclaude-" + [guid]::NewGuid().ToString("N")
+        $path = Join-Path $backups $name
+    } while (Test-Path -LiteralPath $path)
+    New-Item -ItemType Directory -Path $path | Out-Null
+    return $path
 }
 
 function Test-SameLink([string]$Dest, [string]$Src) {
@@ -82,7 +88,7 @@ function Install-Path([string]$Src, [string]$Dest, [string]$BackupDir) {
         Write-Output "unchanged  $Dest"
         return
     }
-    if ($useCopy -and (Test-SameCopy $Src $Dest)) {
+    if (Test-SameCopy $Src $Dest) {
         Write-Output "unchanged  $Dest"
         return
     }

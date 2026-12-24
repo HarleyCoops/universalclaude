@@ -57,9 +57,8 @@ while [[ $# -gt 0 ]]; do
 done
 
 backup_root() {
-  local stamp
-  stamp="$(date +%Y%m%d-%H%M%S)"
-  echo "$CONFIG_DIR/backups/universalclaude-$stamp"
+  mkdir -p "$CONFIG_DIR/backups"
+  mktemp -d "$CONFIG_DIR/backups/universalclaude.XXXXXX"
 }
 
 same_link() {
@@ -78,7 +77,7 @@ install_path() {
     return
   fi
 
-  if [[ "$MODE" == "copy" && -e "$dest" && ! -L "$dest" ]]; then
+  if [[ -e "$dest" && ! -L "$dest" ]]; then
     if [[ -d "$src" && -d "$dest" ]] && diff -rq "$src" "$dest" >/dev/null 2>&1; then
       echo "unchanged  $dest"
       return
