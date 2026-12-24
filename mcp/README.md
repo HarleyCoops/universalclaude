@@ -4,6 +4,8 @@
 
 It contains URLs and environment-variable placeholders only. It does not contain tokens.
 
+Claude Code itself should be signed in with the Claude subscription: run `claude`, then `/login`. A local API key is not required for that login. The placeholders below are only for the third-party MCP servers.
+
 ## Where Claude Code stores user servers
 
 User-scoped MCP servers live in `~/.claude.json`, not in `~/.claude/settings.json`. That file also holds account state, so the installers do not rewrite it.

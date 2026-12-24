@@ -129,6 +129,8 @@ do_install() {
     echo "Backups are in $backup"
   fi
   echo "User config directory: $CONFIG_DIR"
+  echo "Sign in locally with: claude, then /login using the Claude subscription. No API key is required."
+  echo "For CI, run claude setup-token and save it with: gh secret set CLAUDE_CODE_OAUTH_TOKEN -R HarleyCoops/universalclaude"
   echo "MCP servers are not written to ~/.claude.json. See mcp/README.md."
 }
 

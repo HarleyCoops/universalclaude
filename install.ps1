@@ -131,6 +131,8 @@ function Install-Global {
         Write-Output "Backups are in $backup"
     }
     Write-Output "User config directory: $ConfigDir"
+    Write-Output "Sign in locally with: claude, then /login using the Claude subscription. No API key is required."
+    Write-Output "For CI, run claude setup-token and save it with: gh secret set CLAUDE_CODE_OAUTH_TOKEN -R HarleyCoops/universalclaude"
     Write-Output "MCP servers are not written to ~/.claude.json. See mcp/README.md."
 }
 
