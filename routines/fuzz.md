@@ -1,0 +1,1 @@
+Fuzz this app to find crashes and unhandled failures. Exercise the real entry points with unexpected, empty, huge, and malformed input. Be exhaustive within a sensible time budget. Fix the root causes you can reproduce, add coverage for those failures, and verify the fixes. Report crashes you found and could not fix. Do this weekly.

@@ -1,0 +1,1 @@
+Fix the root causes of the flaky tests. Use CI history to find tests that fail intermittently. Be exhaustive. Fix the race, timing, order, or shared-state cause rather than retrying or skipping the test. Verify by running the fixed tests enough times to show they stay green. Do this weekly.
