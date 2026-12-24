@@ -1,0 +1,1 @@
+Inline experiments that have fully shipped. Find feature flags and experiment branches whose winning path is now the only path, remove the dead branch, and leave the product behavior unchanged. Be exhaustive. Verify the affected flows. Open a pull request that lists each experiment you inlined. Do this weekly.

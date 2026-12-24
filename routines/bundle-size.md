@@ -1,0 +1,1 @@
+Keep the shipped bundle within its size target. Measure the current production bundle, find what grew, and reduce it without dropping user-facing behavior. If no target is written down, propose one from the current size and recent growth. Verify the app still builds and the changed screens still work. Report the before and after sizes. Do this weekly.

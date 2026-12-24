@@ -1,0 +1,1 @@
+Keep the docs up to date with the code. Compare the README, `CLAUDE.md`, and `docs/` with what the repository actually does, including commands, setup, and user-visible behavior. Fix drift. Be exhaustive for docs a new contributor or Claude would follow. Do not rewrite docs that are already accurate. Open a pull request with the corrections. Do this weekly.

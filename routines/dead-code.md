@@ -1,0 +1,1 @@
+Remove dead code from this repository. Find code, exports, flags, and files that nothing reachable still uses. Be exhaustive. Keep behavior the same, and verify the build and tests after the removals. Open a pull request with what you removed and how you checked it. Do this weekly.
