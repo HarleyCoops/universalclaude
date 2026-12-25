@@ -21,4 +21,4 @@ Install this file as `~/.claude/settings.json`. `permissions.defaultMode` values
 
 ## Cloud sessions
 
-A cloud session does not read `~/.claude/settings.json`. Commit repo rules you need in the cloud to the repository, and put personal cloud preferences in the environment setup described in the [cloud environments docs](https://code.claude.com/docs/en/cloud-environments).
+A cloud session does not read the `~/.claude/settings.json` on your machine. `cloud/setup.sh` copies this file into the cloud container. Select the permission mode in the session's mode menu, because `defaultMode` is not documented to apply there. Commit repo rules you need in the cloud to the repository, and put personal cloud preferences in the environment setup described in the [cloud environments docs](https://code.claude.com/docs/en/cloud-environments).

@@ -30,12 +30,13 @@ The setup is generic. It contains no tokens or secrets.
 | `global/skills/optimize` | `~/.claude/skills/optimize` | Measurable optimization loop |
 | `global/skills/explain` | `~/.claude/skills/explain` | Explanatory artifacts |
 | `global/skills/review` | `~/.claude/skills/review` | Review and steward a change |
+| `cloud/setup.sh` | the Setup script field of a cloud environment | Installs the `global/` files in every cloud session |
 | `templates/repo/` | a target repo, via bootstrap | Repo instructions, principle docs, verify skill, review workflow |
 | `routines/` | used as scheduled-task prompts | Weekly maintenance briefs |
 | `mcp/mcp.json` | added by hand as user MCP servers | Tool connections, placeholders only |
 | `.github/workflows/claude-review.yml` | this repo, and the repo template | Claude review on pull requests |
 
-User settings and user skills apply to local sessions on that machine. A cloud session reads the repo clone, not `~/.claude`. Commit the repo templates if cloud sessions should follow the same verify skill and principle docs. See [cloud environments](https://code.claude.com/docs/en/cloud-environments).
+User settings and user skills apply to local sessions on that machine. A cloud session does not read the `~/.claude` on your machine. Use the setup script in [Cloud install](#cloud-install) to put the same files in the cloud container. Commit the repo templates for the instructions that belong to one project. See [cloud environments](https://code.claude.com/docs/en/cloud-environments).
 
 `permissions.defaultMode: "auto"` has to live in user settings. Claude Code ignores `auto` in a project's `.claude/settings.json`.
 
@@ -62,6 +63,26 @@ Install is idempotent. If a destination already exists and is not already this s
 Bootstrap copies `templates/repo` into the target repo and skips any file that already exists.
 
 Set `CLAUDE_CONFIG_DIR` or pass `--config-dir` / `-ConfigDir` if Claude Code should use a config directory other than `~/.claude`.
+
+## Cloud install
+
+One cloud environment can serve every project. The environment's setup script runs before Claude starts, whatever repository the session has.
+
+1. Create a personal cloud environment, for example `universalclaude`.
+2. Paste the contents of `cloud/setup.sh` into its **Setup script** field. Keep package registry access and `github.com` reachable.
+3. Select that environment when you start a session on any repository.
+
+The script puts this repository in `/opt/universalclaude` and runs `install.sh --copy`. If that fails, it prints a warning and the session still starts.
+
+The script must be able to read this repository:
+
+- **Public repository:** the script clones it. No other step is necessary.
+- **Private repository:** the clone fails, because a setup script has no GitHub login. Add this repository to the environment's **Repositories** list, and select it together with the project repository when you start a session. The script then uses that checkout.
+
+- **Updates:** edit `global/`, then merge to `main`. Claude Code caches the result of a setup script for about two days, so new sessions get the change when the cache expires. To get it sooner, edit the setup script in the environment. A failed install is cached too, so do the same after you correct the cause.
+- **Permission mode:** select it in the session's mode menu. Do not rely on `permissions.defaultMode` in the cloud.
+- **MCP servers:** add them as claude.ai connectors. The script does not install `mcp/mcp.json`.
+- **Project files:** in a session, run `/opt/universalclaude/install.sh bootstrap .` from the project root, then fill in the templates and commit them.
 
 ## After install
 
