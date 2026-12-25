@@ -72,9 +72,14 @@ One cloud environment can serve every project. The environment's setup script ru
 2. Paste the contents of `cloud/setup.sh` into its **Setup script** field. Keep package registry access and `github.com` reachable.
 3. Select that environment when you start a session on any repository.
 
-The script clones this public repository to `/opt/universalclaude` and runs `install.sh --copy`. If that fails, it prints a warning and the session still starts.
+The script puts this repository in `/opt/universalclaude` and runs `install.sh --copy`. If that fails, it prints a warning and the session still starts.
 
-- **Updates:** edit `global/`, then merge to `main`. Claude Code caches the result of a setup script for about two days, so new sessions get the change when the cache expires. To get it sooner, edit the setup script in the environment.
+The script must be able to read this repository:
+
+- **Public repository:** the script clones it. No other step is necessary.
+- **Private repository:** the clone fails, because a setup script has no GitHub login. Add this repository to the environment's **Repositories** list, and select it together with the project repository when you start a session. The script then uses that checkout.
+
+- **Updates:** edit `global/`, then merge to `main`. Claude Code caches the result of a setup script for about two days, so new sessions get the change when the cache expires. To get it sooner, edit the setup script in the environment. A failed install is cached too, so do the same after you correct the cause.
 - **Permission mode:** select it in the session's mode menu. Do not rely on `permissions.defaultMode` in the cloud.
 - **MCP servers:** add them as claude.ai connectors. The script does not install `mcp/mcp.json`.
 - **Project files:** in a session, run `/opt/universalclaude/install.sh bootstrap .` from the project root, then fill in the templates and commit them.
